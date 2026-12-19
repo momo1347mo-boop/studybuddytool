@@ -25,3 +25,14 @@
 # 接入后端接口
 - 当需要新增接口或者操作 supabase 时，需要先在 src/api 新增对应 api 文件，并导出对应的数据类型，可以参考 src/demo.ts 文件，如果是 supabase 还需要做好实现
 - 前端与 supabase 做实现时，都需要完全按照数据类型进行实现，尽可能避免修改定好的数据类型，如果出现修改，需要检查所有引用该类型的文件
+
+# 考前重點攻略（2026-12-19）
+
+温習工作台已加入「考前重點攻略」專區，內容與工作區交付的 `PC-SGT_温習寶_考前重點攻略.pptx`／PDF 同步：
+
+- 導覽位置：`src/App.tsx` 的 `navItems` → `guide`；畫面由 `src/components/RevisionGuideView.tsx` 提供。
+- 攻略資料：`src/data/revisionGuide.ts` 儲存 27 頁的標題、章節、摘要及圖片路徑。
+- 靜態資產：`public/guides/pc-sgt-2026/` 包含 `slide-01.webp` 至 `slide-27.webp`、原版 PPTX 及 PDF。
+- 操作：可用工具列、目錄、快速跳頁選單或鍵盤 ←／→ 翻頁；「原圖」可另開放大；下載按鈕提供實際 PPTX／PDF。
+- 更新流程：先在温習攻略交付資料夾替換 PPTX／PDF，再以 `export_web_assets.py` 重新輸出網站資產，最後執行 `npm run build`。
+- 驗證：以 Playwright Core + 本機 Edge 測試桌面及手機導覽、圖片載入、下載檔完整性與無橫向溢出；驗證結果隨工作區的 `technical` 資料夾保存，不打包進網站 ZIP。

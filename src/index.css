@@ -610,3 +610,25 @@
   .auth-social-btn { min-height: 44px; }
 }
 
+/* ==========================================================================
+   PC–SGT Revision Guide — in-app slide reader
+   ========================================================================== */
+@keyframes guide-slide-in {
+  from { opacity: 0.4; transform: translateY(4px) scale(0.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.guide-slide-image {
+  animation: guide-slide-in 220ms ease-out both;
+}
+.guide-directory {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.guide-directory::-webkit-scrollbar { width: 6px; }
+.guide-directory::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--border);
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-slide-image { animation: none; }
+}

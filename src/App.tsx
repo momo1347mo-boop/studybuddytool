@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { questionBank } from "./data/questionBank";
+import { RevisionGuideView } from "./components/RevisionGuideView";
 import TemplateHomePage from "./pages/home/Index";
 import TemplateNotFoundPage from "./pages/not-found/Index";
 import { 
@@ -64,6 +65,7 @@ const navItems = [
   { id: "exam", label: "模擬考試", icon: FileCheck2 },
   { id: "library", label: "錯題／收藏", icon: Library },
   { id: "progress", label: "學習進度", icon: BarChart3 },
+  { id: "guide", label: "考前重點攻略", icon: Sparkles },
   { id: "terms", label: "使用條文", icon: FileCheck2 },
   { id: "disclaimer", label: "免責聲明", icon: ShieldCheck },
   { id: "feedback", label: "意見收集", icon: CircleHelp },
@@ -370,6 +372,7 @@ function App() {
             {screen === "exam" && <ExamView mode={examMode} question={currentExamQuestion} index={examIndex} total={examQuestions.length || 50} examQuestions={examQuestions} answers={examAnswers} seconds={examSeconds} onStart={startExam} onSelect={(answer) => setExamAnswers((items) => ({ ...items, [currentExamQuestion.id]: answer }))} onJump={setExamIndex} onNext={() => setExamIndex((value) => Math.min((examQuestions.length || 50) - 1, value + 1))} onBack={() => setExamIndex((value) => Math.max(0, value - 1))} onFinish={finishExam} score={examCorrect} />}
             {screen === "library" && <LibraryView wrongIds={wrongIds} favorites={favorites} questions={questions} onFavorite={toggleFavorite} onPractice={startWrongPractice} />}
             {screen === "progress" && <ProgressView chapterStats={chapterStats} totalAnswered={totalAnswered} totalCorrect={totalCorrect} overallAccuracy={overallAccuracy} wrongCount={wrongIds.length} favoriteCount={favorites.length} weakestChapter={weakestChapter} />}
+            {screen === "guide" && <RevisionGuideView onPractice={() => { setPracticeMode("select"); setPracticeSource("chapter"); goTo("practice"); }} />}
             {screen === "terms" && <TermsView />}
             {screen === "disclaimer" && <DisclaimerView />}
             {screen === "feedback" && <FeedbackView />}
@@ -384,7 +387,7 @@ function App() {
 
 const APP_TERMS = `APP使用條文
 1. 適用範圍
-本平台為互動式溫習平台。完成介紹碼驗證後，使用者可使用章節練習、模擬考試、錯題／收藏及學習進度等功能。
+本平台為互動式溫習平台。完成介紹碼驗證後，使用者可使用章節練習、模擬考試、錯題／收藏、學習進度及考前重點攻略等功能。
 2. 使用資格及帳戶資料
 介紹碼用作進入資格驗證，不代表正式身份認證。使用者須提供準確資料，並不得冒用他人資料、繞過存取限制或干擾平台運作。
 3. 題庫及知識產權
@@ -888,7 +891,7 @@ function ShareView({ onToast }: { onToast: (message: string) => void }) {
 }
 
 function TermsView() {
-  return <div className="mx-auto max-w-4xl space-y-7"><PageIntro eyebrow="APP TERMS" title="使用條文" description="登入會員可使用本應用內的章節練習、模擬考試、錯題／收藏及學習進度功能。" action={<span className="status-pill">會員登入後可用</span>} /><section className="panel"><TermsCard /></section><div className="notice-banner"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-chart-4/20 text-warning"><CircleHelp className="h-5 w-5" /></div><div><div className="text-sm font-semibold">學習數據說明</div><p className="mt-1 text-xs leading-5 text-muted-foreground">以上條文為本平台的完整使用條文。</p></div></div></div>;
+  return <div className="mx-auto max-w-4xl space-y-7"><PageIntro eyebrow="APP TERMS" title="使用條文" description="登入會員可使用本應用內的章節練習、模擬考試、錯題／收藏、學習進度及考前重點攻略功能。" action={<span className="status-pill">會員登入後可用</span>} /><section className="panel"><TermsCard /></section><div className="notice-banner"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-chart-4/20 text-warning"><CircleHelp className="h-5 w-5" /></div><div><div className="text-sm font-semibold">學習數據說明</div><p className="mt-1 text-xs leading-5 text-muted-foreground">以上條文為本平台的完整使用條文。</p></div></div></div>;
 }
 
 function DisclaimerView() {
