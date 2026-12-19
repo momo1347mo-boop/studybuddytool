@@ -83,7 +83,7 @@ function cn(...classes: Array<string | false | undefined>) {
 }
 
 function StudyCenterLogo({ className = "h-8 w-auto" }: { className?: string }) {
-  return <img src="/images/wenxibao-logo.svg" alt="温習寶 Logo" className={cn("object-contain", className)} />;
+  return <img src="./images/wenxibao-logo.svg" alt="温習寶 Logo" className={cn("object-contain", className)} />;
 }
 
 function App() {
@@ -524,7 +524,7 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
         {/* Brand header */}
         <div className="auth-brand-header">
           <div className="auth-brand-mark">
-            <img src="/images/wenxibao-logo.svg" alt="温習寶" />
+            <img src="./images/wenxibao-logo.svg" alt="温習寶" />
           </div>
           <div className="auth-brand-name">温習寶</div>
           <div className="auth-brand-tag">筆試溫習中心</div>

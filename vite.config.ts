@@ -208,6 +208,9 @@ function cdnPrefixImages(): Plugin {
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   return {
+    // Keep built asset URLs relative so the same production bundle works at
+    // http://127.0.0.1:4173/ and https://<owner>.github.io/studybuddytool/.
+    base: "./",
     server: {
       host: "::",
       port: 8080,
