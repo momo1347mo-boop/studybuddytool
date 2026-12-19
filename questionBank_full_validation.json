@@ -1,97 +1,38 @@
 {
-  "generatedAt": "2026-09-11T09:34:49.356Z",
+  "generatedAt": "2026-12-19T18:04:37+08:00",
   "scope": {
     "bankPath": "src/data/questionBank.ts",
-    "appPath": "src/App.tsx",
-    "noSourceEditsPerformed": true
+    "baselinePath": "C:\\Users\\momo1\\OneDrive\\文件\\deepseek-harness\\default-workspace\\studybuddy-integration-20261219\\TRANSCRIPTION_SPEC.md",
+    "auditDirectory": "report"
   },
   "overall": {
     "passed": true,
-    "checksRun": 14,
-    "checksPassed": 14,
+    "checksRun": 27,
+    "checksPassed": 27,
     "checksFailed": 0,
     "failedCheckIds": []
   },
   "checks": [
     {
-      "id": "parser.object_extraction",
+      "id": "parser.json_equals_site_ts",
       "passed": true,
-      "severity": "error",
       "details": {
-        "extractedObjectCount": 1000,
-        "syntaxIssues": [],
-        "note": "採字串／註解感知的花括號掃描逐題抽取，故舊資料如出現物件之間的多餘逗號不會令整庫驗證中止。"
+        "questions": 1208
       }
     },
     {
-      "id": "parser.object_parse",
+      "id": "bank.total",
       "passed": true,
-      "severity": "error",
       "details": {
-        "parseFailureCount": 0,
-        "parseFailures": []
+        "actual": 1208,
+        "expected": 1208
       }
     },
     {
-      "id": "keys.duplicate",
+      "id": "schema.uniform_fields",
       "passed": true,
-      "severity": "error",
       "details": {
-        "duplicateKeyIssueCount": 0,
-        "duplicateKeyIssues": []
-      }
-    },
-    {
-      "id": "bank.count",
-      "passed": true,
-      "severity": "error",
-      "details": {
-        "expected": 1000,
-        "actual": 1000
-      }
-    },
-    {
-      "id": "number.continuous_unique",
-      "passed": true,
-      "severity": "error",
-      "details": {
-        "expectedRange": "Q1–Q1000",
-        "duplicateNumbers": [],
-        "invalidNumbers": [],
-        "missingNumbers": []
-      }
-    },
-    {
-      "id": "chapter.distribution_report",
-      "passed": true,
-      "severity": "error",
-      "details": {
-        "actual": {
-          "law": 380,
-          "command": 150,
-          "ops": 100,
-          "supervision": 370
-        },
-        "totalAcrossChapters": 1000,
-        "invalidChapterRecords": [],
-        "note": "依使用者已確認標準，保留題庫現有 chapter 歸類；本項僅報告實際分布，不以預設配額作失敗判定。"
-      }
-    },
-    {
-      "id": "fields.id_unique",
-      "passed": true,
-      "severity": "error",
-      "details": {
-        "duplicateIds": [],
-        "invalidIdCount": 0
-      }
-    },
-    {
-      "id": "fields.required_schema",
-      "passed": true,
-      "severity": "error",
-      "details": {
-        "requiredKeys": [
+        "fields": [
           "id",
           "number",
           "chapter",
@@ -100,90 +41,238 @@
           "options",
           "answer",
           "explanation",
-          "reference"
+          "reference",
+          "source",
+          "alsoFrom"
         ],
-        "canonicalStemKey": "stem",
-        "missingFieldCount": 0,
-        "missingFields": []
+        "violations": []
+      }
+    },
+    {
+      "id": "fields.id_unique_nonempty",
+      "passed": true,
+      "details": {
+        "duplicates": []
+      }
+    },
+    {
+      "id": "fields.number_continuous_unique",
+      "passed": true,
+      "details": {
+        "first": 1,
+        "last": 1208,
+        "missing": []
+      }
+    },
+    {
+      "id": "fields.required_schema",
+      "passed": true,
+      "details": {
+        "required_text_nonempty": true
+      }
+    },
+    {
+      "id": "fields.chapter_allowed",
+      "passed": true,
+      "details": {
+        "chapters": {
+          "law": 409,
+          "command": 201,
+          "ops": 215,
+          "supervision": 383
+        }
       }
     },
     {
       "id": "fields.reference_nonempty",
       "passed": true,
-      "severity": "error",
       "details": {
-        "missingReferenceCount": 0,
-        "missingReferenceNumbers": [],
-        "q316to500": {
-          "expectedCount": 185,
-          "actualCount": 185,
-          "missingReferenceNumbers": [],
-          "passed": true,
-          "note": "包含統一待核實標記在內，reference 只檢查是否存在且非空。"
-        }
+        "empty": []
       }
     },
     {
-      "id": "options.A_to_D",
+      "id": "options.exactly_A_to_D_nonempty",
       "passed": true,
-      "severity": "error",
       "details": {
-        "invalidOptionCount": 0,
-        "invalidOptions": []
+        "violations": []
       }
     },
     {
       "id": "answer.A_to_D",
       "passed": true,
-      "severity": "error",
       "details": {
-        "invalidAnswerCount": 0,
-        "invalidAnswers": []
-      }
-    },
-    {
-      "id": "special.q795_answer",
-      "passed": true,
-      "severity": "error",
-      "details": {
-        "found": true,
-        "actualAnswer": "C"
-      }
-    },
-    {
-      "id": "special.q891_to_q1000",
-      "passed": true,
-      "severity": "error",
-      "details": {
-        "expected": {
-          "count": 110,
-          "idPattern": "module4-part2-{number}",
-          "chapter": "supervision",
-          "type": "Part 2 · 模塊4",
-          "answer": "B"
-        },
-        "actualCount": 110,
-        "issues": []
-      }
-    },
-    {
-      "id": "text.banned_rank_terms",
-      "passed": true,
-      "severity": "error",
-      "details": {
-        "terms": [
-          "警署警長",
-          "總督察",
-          "總警司",
-          "警長",
-          "督察",
-          "警司"
-        ],
-        "hits": {
-          "questionBank": {},
-          "App.tsx": {}
+        "violations": [],
+        "distribution": {
+          "A": 153,
+          "B": 816,
+          "C": 140,
+          "D": 99
         }
       }
+    },
+    {
+      "id": "answer.target_option_exists",
+      "passed": true,
+      "details": {
+        "violations": []
+      }
+    },
+    {
+      "id": "stems.normalized_unique",
+      "passed": true,
+      "details": {
+        "total": 1208,
+        "unique": 1208,
+        "duplicates": 0
+      }
+    },
+    {
+      "id": "stems.literal_unique",
+      "passed": true,
+      "details": {
+        "duplicates": []
+      }
+    },
+    {
+      "id": "provenance.alsoFrom_resolves",
+      "passed": true,
+      "details": {
+        "merged_alias_count": 109
+      }
+    },
+    {
+      "id": "text.no_uncertain_new_transcripts_in_published_records",
+      "passed": true,
+      "details": {
+        "violations": []
+      }
+    },
+    {
+      "id": "text.no_replacement_characters_in_bank",
+      "passed": true,
+      "details": {
+        "violations": []
+      }
+    },
+    {
+      "id": "answers.no_unresolved_duplicate_conflicts",
+      "passed": true,
+      "details": {
+        "conflict_count": 0
+      }
+    },
+    {
+      "id": "transcripts.complete_sequence_coverage",
+      "passed": true,
+      "details": {
+        "expected_total": 371,
+        "actual_total": 371,
+        "issues": {},
+        "extra_sources": []
+      }
+    },
+    {
+      "id": "accounting.raw_entries",
+      "passed": true,
+      "details": {
+        "transcript_entries": 371,
+        "notes": 3,
+        "question_entries": 368
+      }
+    },
+    {
+      "id": "accounting.answered_questions",
+      "passed": true,
+      "details": {
+        "valid_answered": 330
+      }
+    },
+    {
+      "id": "accounting.before_equals_after_plus_removed",
+      "passed": true,
+      "details": {
+        "valid_before": 1329,
+        "final": 1208,
+        "removed_duplicates": 109,
+        "legacy_ambiguous_excluded": 12
+      }
+    },
+    {
+      "id": "accounting.excluded_complete",
+      "passed": true,
+      "details": {
+        "transcript_excluded": 41,
+        "legacy_corrupt_excluded": 1,
+        "legacy_ambiguous_excluded": 12,
+        "raw": 371,
+        "valid_answered": 330
+      }
+    },
+    {
+      "id": "dedupe.removed_rows_count",
+      "passed": true,
+      "details": {
+        "removed_rows": 109
+      }
+    },
+    {
+      "id": "dedupe.removed_ids_absent_from_final",
+      "passed": true,
+      "details": {
+        "removed": 109
+      }
+    },
+    {
+      "id": "dedupe.retained_ids_present",
+      "passed": true,
+      "details": {
+        "retained_links": 109
+      }
+    },
+    {
+      "id": "dedupe.removed_variant_conflicts_only_legacy",
+      "passed": true,
+      "details": {
+        "inconsistent_removed": 1,
+        "legacy_conflict_groups": 1
+      }
+    },
+    {
+      "id": "warnings.capture_only",
+      "passed": true,
+      "details": {
+        "questions_with_duplicate_option_text": [
+          "pdf-2020-1-030",
+          "pdf-2020-1-036",
+          "pdf-2020-2-024",
+          "pdf-2020-2-037",
+          "pdf-2020-3-017",
+          "pdf-2020-3-047",
+          "pdf-2020-3-050",
+          "pdf-2021-1-025",
+          "pdf-2021-1-037",
+          "pdf-2021-1-047",
+          "pdf-2021-2-045"
+        ]
+      }
     }
-  ]
+  ],
+  "totals": {
+    "questions": 1208,
+    "chapters": {
+      "law": 409,
+      "command": 201,
+      "ops": 215,
+      "supervision": 383
+    },
+    "answers": {
+      "A": 153,
+      "B": 816,
+      "C": 140,
+      "D": 99
+    },
+    "new_primary_questions": 326,
+    "removed_duplicate_occurrences": 109
+  },
+  "questionBankCanonicalSHA256": "c0996ed531c3975353b7621f362fe7234642d2c20287faf9dadc699b9caffe98"
 }
